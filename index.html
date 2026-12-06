@@ -355,7 +355,7 @@ document.querySelectorAll('.sw i').forEach(i=>i.onclick=()=>{root.dataset.theme=
 document.getElementById('back').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
 /* ---------- geometry ---------- */
-let ymax=1,docMax=1;const ROT=56,FOCUS=70;
+let ymax=1,docMax=1;const ROT=45,FOCUS=70;
 function measure(){
   if(!expo){track.style.height='0';return}
   ymax=cards[N-1].offsetTop-40;track.style.height=(ymax*.9+innerHeight)+'px';docMax=Math.max(1,document.documentElement.scrollHeight-innerHeight)}
@@ -369,11 +369,11 @@ let y=0,cur=0,mx=0,smx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWi
 function frame(){
   if(expo){
     const t=scrollY/docMax*ymax;y+=(t-y)*.09;smx+=(mx-smx)*.05;
-    ribbon.style.transform='rotateX('+ROT+'deg) rotateZ('+(smx*2.2).toFixed(2)+'deg) translateY('+(120-y).toFixed(1)+'px)';
+    ribbon.style.transform='rotateX('+ROT+'deg) rotateZ('+(smx*2.2).toFixed(2)+'deg) translateY('+(40-y).toFixed(1)+'px)';
     bgG.near&&bgG.near.setAttribute('transform','translate(0,'+(-y*.16).toFixed(1)+')');
     bgG.far&&bgG.far.setAttribute('transform','translate('+(smx*-24).toFixed(1)+','+(-y*.05).toFixed(1)+')');
     bgG.grid&&bgG.grid.setAttribute('transform','translate(0,'+(-(y*.1)%60).toFixed(1)+')');
-    let c=0;cards.forEach((el,i)=>{if(el.offsetTop-90<=y)c=i});cur=c;
+    let c=0;cards.forEach((el,i)=>{if(el.offsetTop-110<=y)c=i});cur=c;
   }else{
     let c=0;cards.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.4)c=i});cur=c}
   lis.forEach((l,i)=>l.classList.toggle('on',i===cur));
