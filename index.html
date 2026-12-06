@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" data-theme="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Kandivali · A 90-day plan to fill CII's Kandivali Skill Centre</title>
+<meta name="description" content="A scroll-through expo of the Hotel Kandivali campaign: check in as a guest, check out as a student.">
+<style>
+:root{
+  --bg:#0a1fc4; --bg2:#06127a; --ink:#f4f6ff; --mute:#b7c0ff; --line:rgba(255,255,255,.28);
+  --a1:#c8f169; --a2:#ff7a6b; --a3:#ffc247; --a4:#5ce1e6; --a5:#ff8ad8; --a6:#a58bff;
+  --card:rgba(255,255,255,.09);
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+}
+html[data-theme=pink]{--bg:#c4167f;--bg2:#6d0a47;--mute:#ffc4e6;--a1:#fff08a;--a2:#7cf3d4;--a3:#ffb36b;--a4:#9fd0ff;--a5:#ffffff;--a6:#c9a6ff}
+html[data-theme=orange]{--bg:#e8520c;--bg2:#7a2300;--mute:#ffd2b5;--a1:#fff08a;--a2:#6ff0d0;--a3:#ffffff;--a4:#9fd0ff;--a5:#ffb0e0;--a6:#c9b0ff}
+html[data-theme=green]{--bg:#0b6b4c;--bg2:#033324;--mute:#bff0dc;--a1:#d6ff6a;--a2:#ff8d73;--a3:#ffd166;--a4:#6fe7ff;--a5:#ffa6e0;--a6:#b6a2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .5s}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+a{color:inherit}
+/* top bar */
+.top{position:fixed;z-index:30;top:0;left:0;right:0;display:flex;align-items:center;gap:18px;padding:14px 22px;font-size:14px;background:linear-gradient(var(--bg),transparent)}
+.top b{font-weight:700;letter-spacing:.01em}.top span{color:var(--mute)}
+.top .sp{flex:1}
+.pill{border:1px solid var(--line);border-radius:99px;padding:7px 14px;background:transparent;color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.pill.on,.pill:hover{background:var(--ink);color:var(--bg)}
+.sw{display:flex;gap:6px}.sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;display:block}
+/* left index */
+.idx{position:fixed;z-index:20;left:22px;top:50%;transform:translateY(-50%);font:500 12px var(--mono);list-style:none}
+.idx li{display:flex;align-items:center;gap:10px;padding:5px 0;cursor:pointer;color:var(--mute);opacity:.62;transition:.25s;white-space:nowrap}
+.idx li:before{content:"";width:7px;height:7px;border:1px solid currentColor;flex:none}
+.idx li.on{opacity:1;color:var(--ink)}.idx li.on:before{background:var(--a1);border-color:var(--a1);transform:rotate(45deg)}
+.idx li em{font-style:normal;opacity:.55}
+/* big outlined title */
+.big{position:fixed;z-index:2;left:22px;bottom:-10px;font:800 clamp(64px,13vw,210px)/.9 var(--sans);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.34);pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.prog{position:fixed;z-index:30;right:22px;bottom:18px;font:500 12px var(--mono);color:var(--mute)}
+.prog b{color:var(--ink)}
+.hint{position:fixed;z-index:30;left:50%;bottom:20px;transform:translateX(-50%);font:500 12px var(--mono);color:var(--mute);letter-spacing:.14em;text-transform:uppercase;transition:opacity .4s}
+/* stage + panels */
+#track{position:relative;z-index:1}
+.stage{position:fixed;inset:0;z-index:10;perspective:1100px;perspective-origin:50% 45%;pointer-events:none}
+.panel{position:absolute;left:50%;top:50%;width:min(1020px,calc(100vw - 300px));max-height:calc(100vh - 150px);overflow:auto;
+  transform:translate(-50%,-50%);padding:34px 38px;border:1px solid var(--line);background:rgba(8,16,110,.34);backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;will-change:transform,opacity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+html[data-theme=pink] .panel{background:rgba(90,8,58,.34)}html[data-theme=orange] .panel{background:rgba(110,30,0,.34)}html[data-theme=green] .panel{background:rgba(2,40,28,.38)}
+.panel.act{pointer-events:auto}
+.k{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a1);display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.k:before{content:"";width:9px;height:9px;background:var(--a1);transform:rotate(45deg)}
+h1{font:800 clamp(38px,6vw,84px)/.95 var(--sans);letter-spacing:-.035em}
+h2{font:800 clamp(28px,3.8vw,52px)/1 var(--sans);letter-spacing:-.03em;margin-bottom:14px}
+h3{font:700 17px var(--sans);margin:18px 0 6px}
+p{font-size:16px;line-height:1.55;color:var(--ink);max-width:70ch;margin-bottom:10px}
+p.m{color:var(--mute);font-size:14px}
+mark{background:var(--a1);color:#06127a;padding:0 .18em}
+.hl2{color:var(--a2)}.hl3{color:var(--a3)}.hl4{color:var(--a4)}.hl5{color:var(--a5)}.hl6{color:var(--a6)}
+.g{display:grid;gap:14px;margin:16px 0 4px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.c{border:1px solid var(--line);background:var(--card);padding:14px 16px;position:relative}
+.c:before{content:"";position:absolute;left:-1px;top:-1px;width:26px;height:4px;background:var(--cc,var(--a1))}
+.c h4{font:700 15px var(--sans);margin-bottom:5px}.c p{font-size:14px;margin:0;color:var(--mute)}
+.c img{display:block;width:100%;height:110px;object-fit:cover;margin:-14px -16px 10px;width:calc(100% + 32px)}
+.n{font:800 clamp(28px,3.4vw,46px)/1 var(--sans);letter-spacing:-.03em;color:var(--cc,var(--a1))}
+.nl{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.q{font:italic 700 clamp(24px,3.2vw,44px)/1.08 var(--sans);letter-spacing:-.02em;border-left:5px solid var(--a1);padding:4px 0 4px 18px;margin:6px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--a1);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.14);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+tr.tot td{color:var(--a1);font-weight:800;font-size:16px}
+.rc{font:13px/1.45 var(--mono);background:#f6f2e8;color:#14201a;padding:20px 24px;border-top:2px dashed #8a948c;border-bottom:2px dashed #8a948c;white-space:pre;overflow:auto;max-width:560px}
+.rc b{color:#00805f}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:16px 0;border:1px solid var(--line)}
+.tl div{padding:16px;border-right:1px solid var(--line)}.tl div:last-child{border:0}
+.tl strong{display:block;font:800 22px var(--sans);margin:4px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font:600 12px var(--mono);border:1px solid var(--line);padding:6px 10px;border-radius:99px}
+.chip:nth-child(5n+1){background:var(--a1);color:#06127a;border-color:transparent}.chip:nth-child(5n+2){background:var(--a2);color:#2a0600;border-color:transparent}.chip:nth-child(5n+3){background:var(--a3);color:#2b1c00;border-color:transparent}.chip:nth-child(5n+4){background:var(--a4);color:#00262b;border-color:transparent}
+ul.sq{list-style:none}ul.sq li{padding:6px 0 6px 20px;position:relative;font-size:15px;line-height:1.45}ul.sq li:before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;background:var(--a1)}ul.sq li:nth-child(5n+2):before{background:var(--a2)}ul.sq li:nth-child(5n+3):before{background:var(--a3)}ul.sq li:nth-child(5n+4):before{background:var(--a4)}ul.sq li:nth-child(5n+5):before{background:var(--a5)}
+.src a{display:block;font-size:13px;color:var(--a4);margin:4px 0;word-break:break-all}
+.credit{font:500 11px var(--mono);color:var(--mute);margin-top:14px}
+/* reader mode (expo off / reduced motion) */
+body.reader #scene{opacity:.35}
+body.reader .stage{position:static;perspective:none;pointer-events:auto;padding:90px 0 80px 230px}
+body.reader .panel{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;pointer-events:auto;width:min(1000px,calc(100vw - 280px));max-height:none;margin:0 0 28px;overflow:visible;display:block!important}
+body.reader .big,body.reader .hint,body.reader .prog{display:none}
+body.reader #track{height:auto!important}
+@media (max-width:900px){
+  .idx{display:none}.panel{width:calc(100vw - 28px);padding:22px 18px}
+  .g3,.g4,.g5,.g2{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tl div{border-right:0;border-bottom:1px solid var(--line)}
+  body.reader .stage{padding-left:14px}body.reader .panel{width:calc(100vw - 28px)}
+  .top span{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<header class="top">
+  <b>Hotel Kandivali</b><span>A 90-day plan · CII Kandivali Skill Centre</span><div class="sp"></div>
+  <div class="sw" aria-label="Theme"><i data-t="blue" style="background:#0a1fc4" title="Blue"></i><i data-t="pink" style="background:#c4167f" title="Pink"></i><i data-t="orange" style="background:#e8520c" title="Orange"></i><i data-t="green" style="background:#0b6b4c" title="Green"></i></div>
+  <button class="pill on" id="expo">Expo mode</button>
+</header>
+<ul class="idx" id="idx"></ul>
+<div class="big" id="big">Start</div>
+<div class="hint" id="hint">Scroll to fly through</div>
+<div class="prog" id="prog"></div>
+
+<div id="track"></div>
+<div class="stage" id="stage">
+
+<!-- 0 -->
+<section class="panel" data-t="Start">
+  <div class="k">CII Skill Centre · Kandivali · Promotion plan</div>
+  <h1>Check in as a <mark>guest</mark>.<br>Check out as a <span class="hl2">student</span>.</h1>
+  <p style="margin-top:18px">Once a month the centre becomes a free three-hour <b>hotel</b>. Trainees serve, graduates supervise, a parent comes along, and the receipt at the end is the enrolment form.</p>
+  <div class="g g4">
+    <div class="c" style="--cc:var(--a1)"><div class="n">90</div><div class="nl">day plan</div></div>
+    <div class="c" style="--cc:var(--a2)"><div class="n">5</div><div class="nl">live stations</div></div>
+    <div class="c" style="--cc:var(--a3)"><div class="n">20</div><div class="nl">pilot visits</div></div>
+    <div class="c" style="--cc:var(--a4)"><div class="n">₹53,475</div><div class="nl">pilot budget</div></div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="panel" data-t="Decision">
+  <div class="k">01 · Decision requested</div>
+  <h2>Approve one <mark>Saturday</mark>.</h2>
+  <p>We ask the centre manager to approve a one-day pilot of Hotel Kandivali on a Saturday in <b>week 7</b> of the plan, with a pilot budget of about <b>₹53,500</b> (planning assumptions that need quotes).</p>
+  <ul class="sq">
+    <li>The decision is needed before week 1, because the week 3 gates need the centre's sign-offs.</li>
+    <li>No print order until the gates under "Before launch" are cleared.</li>
+    <li>A go or no-go review in week 10 decides whether visits become monthly.</li>
+  </ul>
+  <div class="g g3">
+    <div class="c" style="--cc:var(--a1)"><div class="n">wk 3</div><div class="nl">approvals gate</div></div>
+    <div class="c" style="--cc:var(--a3)"><div class="n">wk 7</div><div class="nl">pilot Saturday</div></div>
+    <div class="c" style="--cc:var(--a5)"><div class="n">wk 10</div><div class="nl">go / no-go review</div></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="panel" data-t="Centre">
+  <div class="k">02 · The centre</div>
+  <h2>Eleven labs. One roof. A short walk from the <span class="hl4">station</span>.</h2>
+  <p>The Atal Bihari Vajpayee Kaushalya Vikas Kendra in Kandivali (E) is a CII Multi Skill Training Institute with <b>11 sector labs</b>, built with partners such as Jubilant FoodWorks, L'Oréal India, Cisco, DSCI, ITC Hotels with EHL and Cosmos Creative Academy. It aims to reach <b>1,00,000+</b> young people and micro-entrepreneurs a year.</p>
+  <div class="chips"><span class="chip">Hospitality</span><span class="chip">Quick service</span><span class="chip">Healthcare</span><span class="chip">Languages</span><span class="chip">Gaming &amp; animation</span><span class="chip">Data &amp; cyber</span><span class="chip">Finance &amp; AI</span><span class="chip">Industry 4.0</span><span class="chip">Banking</span><span class="chip">Apparel</span><span class="chip">White goods</span></div>
+  <h3>What the press reported (launch, October 2024)</h3>
+  <ul class="sq">
+    <li>Launched 7 Oct 2024 by Union Minister Piyush Goyal; 37,000 sq ft over five floors.</li>
+    <li>Target: job opportunities for 1 lakh candidates in a year; "at least 75% employment" commitment.</li>
+    <li>Training with partners "at nominal costs". No source says it is free.</li>
+  </ul>
+  <p class="m">Launch-time claims, not audited results. The plan uses none of them in print until the centre confirms them.</p>
+</section>
+
+<!-- 3 -->
+<section class="panel" data-t="Programmes">
+  <div class="k">03 · The five programmes</div>
+  <h2>Five rooms, five reasons to <span class="hl5">walk in</span>.</h2>
+  <div class="g g5">
+    <div class="c" style="--cc:var(--a2)"><img src="assets/centre.png" alt=""><h4>Domino's kitchen</h4><p>Quick-service restaurant training with Jubilant FoodWorks. The easiest one to explain.</p></div>
+    <div class="c" style="--cc:var(--a5)"><img src="assets/loreal.png" alt="A trainee applying makeup to a client"><h4>L'Oréal beauty</h4><p>Beauty and wellness training aimed at job-ready, client-facing skills.</p></div>
+    <div class="c" style="--cc:var(--a4)"><img src="assets/cyber.png" alt="Women trainees at workstations"><h4>Cybersecurity</h4><p>DSCI CyberShikshaa and Cisco: let visitors try spotting a fake login.</p></div>
+    <div class="c" style="--cc:var(--a3)"><img src="assets/gaming.png" alt="Trainees in the gaming lab"><h4>Game development</h4><p>Unreal Engine, Maya, VFX. "Learn on the software studios use."</p></div>
+    <div class="c" style="--cc:var(--a1)"><img src="assets/hospitality.png" alt="Hospitality batch"><h4>Hotel management</h4><p>EHL Swiss Professional Diploma with ITC Hotels.</p></div>
+  </div>
+  <p class="credit">Photos: CII Kandivali website (ciiskills.in), used to show the centre.</p>
+</section>
+
+<!-- 4 -->
+<section class="panel" data-t="Barriers">
+  <div class="k">04 · What stops students from joining</div>
+  <h2>A website can't show a <span class="hl3">kitchen</span>.</h2>
+  <div class="g g3">
+    <div class="c" style="--cc:var(--a2)"><h4>"Skill centre" sounds second-best</h4><p>Parents. Beaten by proof of real employers and an international diploma, seen first-hand.</p></div>
+    <div class="c" style="--cc:var(--a3)"><h4>Nobody knows it exists</h4><p>Youth and parents. Beaten by presence at the station, colleges and Instagram.</p></div>
+    <div class="c" style="--cc:var(--a4)"><h4>A brochure can't show a lab</h4><p>Youth. Beaten by letting people touch the kitchen, the salon chair, the workstation.</p></div>
+    <div class="c" style="--cc:var(--a5)"><h4>"Is it free? Will I get a job?"</h4><p>Both. Beaten by plain fees and a record that is actually published.</p></div>
+    <div class="c" style="--cc:var(--a6)"><h4>Each lab is marketed alone</h4><p>The centre. Beaten by one story that sells all eleven at once.</p></div>
+  </div>
+  <p class="m" style="margin-top:12px">These barriers are our judgement, not measured data. Five short parent conversations in weeks 1 to 4 test them.</p>
+</section>
+
+<!-- 5 -->
+<section class="panel" data-t="Big idea">
+  <div class="k">05 · The big idea</div>
+  <div class="q">Hotel Kandivali.<br>Check in as a guest, check out as a student.</div>
+  <div class="g g3">
+    <div class="c" style="--cc:var(--a1)"><h4>Plastic key cards</h4><p>A unique QR code on each card books a visit for two. Handed out at the station and colleges.</p></div>
+    <div class="c" style="--cc:var(--a2)"><h4>A parent comes along</h4><p>The second guest must be a parent or guardian, so the person who decides sees it first-hand.</p></div>
+    <div class="c" style="--cc:var(--a3)"><h4>Graduates supervise</h4><p>Someone who now works in the industry stands at every station and answers the job question.</p></div>
+  </div>
+  <h3>Five stations</h3>
+  <div class="chips"><span class="chip">Front desk · Hospitality</span><span class="chip">Styling · L'Oréal</span><span class="chip">Kitchen demo · QSR</span><span class="chip">Game · Gaming &amp; animation</span><span class="chip">Phone safety · Cyber</span></div>
+  <p class="m">Each month a new "wing" opens from another lab: a wellness desk, a money-skills desk, an AC-care demo. That is six months of fresh reasons to visit.</p>
+</section>
+
+<!-- 6 -->
+<section class="panel" data-t="Receipt">
+  <div class="k">06 · The ₹0 receipt</div>
+  <h2>The bill is the <mark>enrolment form</mark>.</h2>
+  <p>Every guest leaves with a receipt naming who served them and who supervised, with a QR code that opens the enrolment form. It is also the thing they are most likely to photograph.</p>
+<div class="rc"><b>      HOTEL KANDIVALI   Guest receipt</b>
+  ------------------------------------------------
+  Check-in and welcome drink        Hospitality
+    served by [trainee], joined [month]
+  Hair styling                      L'Oreal course
+    styled by [trainee], joined [month]
+  Pizza, made to order              QSR kitchen
+    made by [trainee], joined [month]
+  A round of "Level 1"              Game dev lab
+  Phone safety check                Cyber lab
+  ------------------------------------------------
+  TOTAL                                       Rs 0
+  They started where you are now. Your turn.
+  <b>[ QR code: enrol in a course ]</b></div>
+</section>
+
+<!-- 7 -->
+<section class="panel" data-t="Pilot day">
+  <div class="k">07 · Pilot Saturday and funnel</div>
+  <h2>Twenty visits, one every <span class="hl4">six minutes</span>.</h2>
+  <div class="tl">
+    <div><span class="nl">before 10:00</span><strong class="hl1" style="color:var(--a1)">Set up</strong>Briefing, stations, front desk.</div>
+    <div><span class="nl">10:00 to 12:44</span><strong style="color:var(--a3)">Visits run</strong>New visit every 6 minutes, about 10 minutes per station.</div>
+    <div><span class="nl">13:00 to 13:30</span><strong style="color:var(--a5)">Debrief</strong>Count numbers, collect feedback.</div>
+  </div>
+  <div class="g g5">
+    <div class="c" style="--cc:var(--a1)"><div class="n">500</div><div class="nl">key cards (aware)</div></div>
+    <div class="c" style="--cc:var(--a2)"><div class="n">20</div><div class="nl">visits at 4%</div></div>
+    <div class="c" style="--cc:var(--a3)"><div class="n">15+</div><div class="nl">with a parent</div></div>
+    <div class="c" style="--cc:var(--a4)"><div class="n">10+</div><div class="nl">forms started</div></div>
+    <div class="c" style="--cc:var(--a5)"><div class="n">5+</div><div class="nl">enrolments in 30 days</div></div>
+  </div>
+  <p class="m">Two lanes per station use about 83% of capacity, and the ceiling is 22 visits.</p>
+</section>
+
+<!-- 8 -->
+<section class="panel" data-t="Message">
+  <div class="k">08 · Messages and promotion</div>
+  <h2>See it for <span class="hl2">yourself</span>.</h2>
+  <div class="g g3">
+    <div class="c" style="--cc:var(--a1)"><h4>The training is real</h4><p>Partners named on the centre's own website.</p></div>
+    <div class="c" style="--cc:var(--a3)"><h4>It leads to work</h4><p>A working graduate at each station, named on the receipt.</p></div>
+    <div class="c" style="--cc:var(--a4)"><h4>Close and in your language</h4><p>Walking distance from the station and metro, in English, Hindi and local languages.</p></div>
+  </div>
+  <h3>No paid ads in the pilot</h3>
+  <ul class="sq">
+    <li><b>Direct:</b> trainees hand out key cards at the station and nearby colleges.</li>
+    <li><b>Word of mouth:</b> up to 40 cards held at the desk for a guest to pass to a friend.</li>
+    <li><b>Social:</b> lab clips, receipt photos with consent, one hashtag.</li>
+    <li><b>Press and partners:</b> the monthly wing as a local story, shared once each partner approves in writing.</li>
+  </ul>
+</section>
+
+<!-- 9 -->
+<section class="panel" data-t="90 days">
+  <div class="k">09 · 90-day plan</div>
+  <h2>Prepare. Pilot. <mark>Scale</mark>.</h2>
+  <div class="tl">
+    <div><span class="nl">weeks 1 to 4</span><strong style="color:var(--a1)">Prepare</strong>Approvals gate by week 3, graduates signed, print order, host rehearsal.</div>
+    <div><span class="nl">weeks 5 to 9</span><strong style="color:var(--a3)">Pilot Saturday</strong>Hand out 500 cards, then the pilot in week 7 (week 8 in reserve).</div>
+    <div><span class="nl">weeks 10 to 13</span><strong style="color:var(--a5)">Scale</strong>Review in week 10, enrolments counted in week 12, monthly visits if it works.</div>
+  </div>
+  <p>One Saturday decides whether visits go monthly. Only a first batch of key cards is printed, and posters and monthly wings wait until the pilot shows that parents come.</p>
+</section>
+
+<!-- 10 -->
+<section class="panel" data-t="Budget">
+  <div class="k">10 · Budget</div>
+  <h2>About <mark>₹53,500</mark> for the pilot.</h2>
+  <table>
+    <tr><th>Item</th><th>Estimate (₹)</th></tr>
+    <tr><td>Key cards, 500 at ₹30</td><td>15,000</td></tr>
+    <tr><td>Photo and video for one day</td><td>8,000</td></tr>
+    <tr><td>Beauty consumables</td><td>4,000</td></tr>
+    <tr><td>Signage, posters, ingredients, welcome drinks, insurance (3,000 each)</td><td>15,000</td></tr>
+    <tr><td>Graduate travel and permissions</td><td>4,500</td></tr>
+    <tr><td>Contingency, 15%</td><td>6,975</td></tr>
+    <tr class="tot"><td>Pilot total</td><td>53,475</td></tr>
+  </table>
+  <div class="g g3">
+    <div class="c" style="--cc:var(--a2)"><div class="n">₹10,700</div><div class="nl">per enrolment at 5</div></div>
+    <div class="c" style="--cc:var(--a3)"><div class="n">₹5,350</div><div class="nl">per enrolment at 10</div></div>
+    <div class="c" style="--cc:var(--a1)"><div class="n">₹3,565</div><div class="nl">per enrolment at 15</div></div>
+  </div>
+  <p class="m">Planning assumptions that need real quotes. Staff and trainee time is not costed.</p>
+</section>
+
+<!-- 11 -->
+<section class="panel" data-t="Risks">
+  <div class="k">11 · Risks, launch gates and sources</div>
+  <h2>Before anything is <span class="hl3">printed</span>.</h2>
+  <ul class="sq">
+    <li>Written approval from partners to use their names, and from the funder on the "₹0" wording.</li>
+    <li>Guardian consent for guests under 18, a named safeguarding lead, a privacy notice and legal review.</li>
+    <li>The kitchen runs as a demonstration only, with no food served.</li>
+    <li>A trademark check on the name "Hotel Kandivali".</li>
+    <li>Few families enrol after visits: follow up within 48 hours and publish fees plainly.</li>
+  </ul>
+  <h3>Sources</h3>
+  <div class="src">
+    <a href="https://www.ciiskills.in/multi-skill-training-institutes/kandivali">ciiskills.in · Kandivali centre</a>
+    <a href="https://www.freepressjournal.in/amp/business/mumbai-cii-to-launch-new-centre-for-skills-employment-and-sustainability-at-kandivali-today">Free Press Journal · launch preview, 6 Oct 2024</a>
+    <a href="https://themachinemaker.com/news/goyal-opens-cii-skill-center-in-mumbai-aims-for-1-lakh-jobs/">The Machine Maker · 9 Oct 2024</a>
+    <a href="https://www.mumbailive.com/en/civic/bmc-establishes-state-of-the-art-skill-centre-in-mumbai-86078">Mumbai Live · BMC skill centre</a>
+    <a href="https://knnindia.co.in/news/newsdetails/state/union-minister-piyush-goyal-inaugurates-state-of-the-art-skill-centre-in-kandivali-mumbai">KNN India · 8 Oct 2024</a>
+    <a href="https://www.freepressjournal.in/mumbai/mumbai-news-bmcs-skill-development-centre-in-kandivali-enables-jobs-for-over-12000-youth-in-6-months">Free Press Journal · 12,000 youth, 4 Aug 2025</a>
+  </div>
+  <p class="credit">An independent concept page, not an official CII site. The scroll style is inspired by Shopify Editions.</p>
+</section>
+
+</div>
+
+<script>
+(()=>{
+const panels=[...document.querySelectorAll('.panel')],N=panels.length;
+const idx=document.getElementById('idx'),big=document.getElementById('big'),prog=document.getElementById('prog'),hint=document.getElementById('hint'),track=document.getElementById('track');
+const root=document.documentElement,body=document.body;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let expo=!reduce;
+panels.forEach((p,i)=>{const li=document.createElement('li');li.innerHTML='<em>'+String(i).padStart(2,'0')+'</em>'+p.dataset.t;li.onclick=()=>go(i);idx.appendChild(li)});
+const lis=[...idx.children];
+function setMode(){body.classList.toggle('reader',!expo);document.getElementById('expo').classList.toggle('on',expo);track.style.height=expo?(N*115)+'vh':'0';sizeCanvas();}
+document.getElementById('expo').onclick=()=>{expo=!expo;setMode();scrollTo(0,0)};
+document.querySelectorAll('.sw i').forEach(i=>i.onclick=()=>{root.dataset.theme=i.dataset.t;readColors()});
+function go(i){if(!expo){panels[i].scrollIntoView({behavior:'smooth',block:'start'});return}
+  const max=document.documentElement.scrollHeight-innerHeight;scrollTo({top:max*i/(N-1),behavior:'smooth'})}
+addEventListener('keydown',e=>{if(!expo)return;const c=Math.round(pos);if(['ArrowDown','PageDown','ArrowRight'].includes(e.key)){e.preventDefault();go(Math.min(N-1,c+1))}if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(Math.max(0,c-1))}});
+
+/* ---------- 3D scene: stars + one constellation per section ---------- */
+const cv=document.getElementById('scene'),cx=cv.getContext('2d');
+let W,H,DPR,cols=[];
+function readColors(){const s=getComputedStyle(root);cols=['--a1','--a2','--a3','--a4','--a5','--a6'].map(v=>s.getPropertyValue(v).trim())}
+function sizeCanvas(){DPR=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR}
+addEventListener('resize',sizeCanvas);readColors();
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const D=1000,F=700,L=D*(N+1);
+const stars=[...Array(520)].map(()=>({x:(rnd()-.5)*3600,y:(rnd()-.5)*2400,z:rnd()*L,s:rnd()}));
+const hubs=panels.map((p,i)=>{
+  const hx=(i%2?1:-1)*(260+rnd()*220),hy=(rnd()-.5)*420,k=9+Math.floor(rnd()*6);
+  return{i,x:hx,y:hy,z:i*D,c:i%6,kids:[...Array(k)].map(()=>({x:hx+(rnd()-.5)*1300,y:hy+(rnd()-.5)*900,z:i*D+(rnd()-.3)*D*.9,sq:3+rnd()*7,c:Math.floor(rnd()*6)}))}});
+let pos=0,tgt=0,mx=0,my=0,smx=0,smy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function proj(x,y,z,cz){const dz=z-cz+F;if(dz<80)return null;const s=F/dz;return{x:W/2+(x-smx*260)*s*DPR,y:H/2+(y-smy*180)*s*DPR,s,dz}}
+function frame(){
+  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  tgt=expo?scrollY/max*(N-1):0;pos+=(tgt-pos)*.085;smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
+  const cz=pos*D,t=performance.now()/1000;
+  cx.clearRect(0,0,W,H);
+  const g=cx.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(W,H)*.75);
+  g.addColorStop(0,getComputedStyle(root).getPropertyValue('--bg').trim());g.addColorStop(1,getComputedStyle(root).getPropertyValue('--bg2').trim());
+  cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  /* stars */
+  for(const s of stars){const p=proj(s.x,s.y,s.z,cz);if(!p||p.s>1.6)continue;const a=Math.min(1,p.s*1.2)*(.35+s.s*.65);cx.fillStyle='rgba(255,255,255,'+a.toFixed(3)+')';const r=Math.max(1,p.s*2.2*DPR*(.6+s.s));cx.fillRect(p.x,p.y,r,r)}
+  /* constellations */
+  for(const h of hubs){
+    const hp=proj(h.x,h.y,h.z,cz);if(!hp||hp.s>2.4)continue;
+    const vis=Math.max(0,Math.min(1,1.25-Math.abs(h.z-cz)/(D*1.5)));if(vis<=0)continue;
+    cx.lineWidth=Math.max(1,DPR);
+    for(const k of h.kids){const kp=proj(k.x+Math.sin(t*.6+k.z)*14,k.y+Math.cos(t*.5+k.x)*14,k.z,cz);if(!kp)continue;
+      cx.globalAlpha=vis*.55*Math.min(1,kp.s*1.4);cx.strokeStyle=cols[h.c];cx.beginPath();cx.moveTo(hp.x,hp.y);cx.lineTo(kp.x,kp.y);cx.stroke();
+      cx.globalAlpha=vis*Math.min(1,kp.s*1.6);cx.fillStyle=cols[k.c];const r=k.sq*kp.s*DPR*1.3;cx.fillRect(kp.x-r/2,kp.y-r/2,r,r)}
+    cx.globalAlpha=vis;cx.fillStyle=cols[h.c];const R=16*hp.s*DPR;cx.save();cx.translate(hp.x,hp.y);cx.rotate(Math.PI/4+t*.2);cx.fillRect(-R/2,-R/2,R,R);cx.restore();
+    cx.strokeStyle=cols[h.c];cx.beginPath();cx.arc(hp.x,hp.y,R*1.9,0,7);cx.stroke();
+  }
+  cx.globalAlpha=1;
+  /* panels: flat slide + depth, no rotation */
+  panels.forEach((p,i)=>{
+    const d=i-pos,a=Math.abs(d);
+    if(!expo){return}
+    if(a>1.25){p.style.opacity=0;p.style.display='none';p.classList.remove('act');return}
+    p.style.display='block';
+    const o=Math.max(0,Math.min(1,1.5-a*2.6)),z=-d*(d>0?520:-260)*(d>0?1:1),x=d*22;
+    p.style.opacity=o.toFixed(3);
+    p.style.transform='translate(-50%,-50%) translate3d('+x+'vw,0,'+(d>0?-d*520:-d*-300)+'px)';
+    p.classList.toggle('act',a<.4);
+  });
+  const c=Math.max(0,Math.min(N-1,Math.round(pos)));
+  lis.forEach((l,i)=>l.classList.toggle('on',i===c));
+  if(big.textContent!==panels[c].dataset.t)big.textContent=panels[c].dataset.t;
+  prog.innerHTML='<b>'+String(c+1).padStart(2,'0')+'</b> / '+String(N).padStart(2,'0');
+  hint.style.opacity=pos<.3&&expo?1:0;
+  requestAnimationFrame(frame);
+}
+setMode();frame();
+})();
+</script>
+</body>
+</html>
