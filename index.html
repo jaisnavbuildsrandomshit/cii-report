@@ -3,51 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hotel Kandivali · A 90-day plan to fill CII's Kandivali Skill Centre</title>
-<meta name="description" content="An expo-style scroll through the Hotel Kandivali campaign: check in as a guest, check out as a student.">
+<title>CII Report · How to fill the Kandivali Skill Centre</title>
+<meta name="description" content="CII Report: what we saw at the CII Skill Centre in Kandivali, and a 90-day plan to promote it and win more students.">
 <style>
 :root{
-  --bg:#050816; --blue:#0a24d8; --blue2:#1a3df5; --edge:#6f86ff; --ink:#f4f6ff; --mute:#b9c3ff; --line:rgba(255,255,255,.34);
+  --bg:#050816; --blue:#0a24d8; --slab:#2b46ff; --edge:#7d92ff; --ink:#f4f6ff; --mute:#c3ccff; --line:rgba(255,255,255,.36);
   --a1:#c8f169; --a2:#ff7a6b; --a3:#ffc247; --a4:#5ce1e6; --a5:#ff8ad8; --a6:#a58bff;
-  --card:rgba(255,255,255,.09);
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --sans:"Inter","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
 }
-html[data-theme=pink]{--blue:#c4167f;--blue2:#e0309a;--edge:#ff9fd6;--mute:#ffd0ea;--a1:#fff08a;--a2:#7cf3d4;--a3:#ffb36b;--a4:#9fd0ff;--a5:#ffffff;--a6:#c9a6ff}
-html[data-theme=orange]{--blue:#e8520c;--blue2:#ff6a1f;--edge:#ffb48a;--mute:#ffdcc6;--a1:#fff08a;--a2:#6ff0d0;--a3:#ffffff;--a4:#9fd0ff;--a5:#ffb0e0;--a6:#c9b0ff}
-html[data-theme=green]{--blue:#0b7a55;--blue2:#12a574;--edge:#7ef0c2;--mute:#c8f5e3;--a1:#d6ff6a;--a2:#ff8d73;--a3:#ffd166;--a4:#6fe7ff;--a5:#ffa6e0;--a6:#b6a2ff}
+html[data-theme=pink]{--blue:#b3126f;--slab:#d83e9c;--edge:#ffa6dc;--mute:#ffd6ee;--a1:#fff08a;--a2:#7cf3d4;--a3:#ffb36b;--a4:#9fd0ff;--a5:#ffffff;--a6:#c9a6ff}
+html[data-theme=orange]{--blue:#d9480a;--slab:#ff6f2a;--edge:#ffbd94;--mute:#ffe0cd;--a1:#fff08a;--a2:#6ff0d0;--a3:#ffffff;--a4:#9fd0ff;--a5:#ffb0e0;--a6:#c9b0ff}
+html[data-theme=green]{--blue:#0a6e4c;--slab:#14a577;--edge:#86f3c8;--mute:#cdf7e8;--a1:#d6ff6a;--a2:#ff8d73;--a3:#ffd166;--a4:#6fe7ff;--a5:#ffa6e0;--a6:#b6a2ff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:auto}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 #bp{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-/* HUD */
-.top{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;gap:18px;padding:14px 24px;font-size:15px;background:linear-gradient(var(--bg) 20%,transparent)}
-.top b{font-weight:700}.top span{color:var(--mute)}.top .sp{flex:1}
-.pill{border:1px solid var(--line);border-radius:99px;padding:8px 16px;background:transparent;color:var(--ink);font:500 13px var(--sans);cursor:pointer}
-.pill.on,.pill:hover{background:var(--ink);color:#050816}
-.sw{display:flex;gap:6px}.sw i{width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;display:block}
-.idx{position:fixed;z-index:40;left:24px;top:50%;transform:translateY(-50%);font:500 15px var(--mono);list-style:none}
-.idx li{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:6px 0;cursor:pointer;color:var(--mute);opacity:.7;transition:.25s;white-space:nowrap}
-.idx li i{width:7px;height:7px;border:1px solid currentColor;border-radius:50%;flex:none}
-.idx li.on{opacity:1;color:#fff}.idx li.on i{background:var(--a1);border-color:var(--a1)}
-.title{position:fixed;z-index:40;left:50%;top:60px;transform:translateX(-50%);font:700 clamp(34px,5vw,64px)/1 var(--sans);letter-spacing:-.03em;pointer-events:none;text-shadow:0 2px 0 rgba(0,0,0,.35);white-space:nowrap}
-.back{position:fixed;z-index:40;left:24px;bottom:22px;display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer;background:none;border:0;color:var(--ink)}
-.prog{position:fixed;z-index:40;right:24px;bottom:22px;font:500 12px var(--mono);color:var(--mute)}.prog b{color:#fff}
+.top{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;gap:18px;padding:14px 26px;font-size:15px;background:linear-gradient(var(--bg) 25%,transparent)}
+.top b{font-weight:800;font-size:17px;letter-spacing:-.01em}.top span{color:var(--mute)}.top .sp{flex:1}
+.sw{display:flex;gap:7px}.sw i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;display:block}
+.idx{position:fixed;z-index:40;left:26px;top:50%;transform:translateY(-50%);font:500 15px var(--mono);list-style:none}
+.idx li{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:6px 0;cursor:pointer;color:var(--mute);opacity:.72;transition:.25s;white-space:nowrap}
+.idx li i{width:8px;height:8px;border:1px solid currentColor;border-radius:50%;flex:none}
+.idx li.on{opacity:1;color:#fff}.idx li.on i{background:var(--a1);border-color:var(--a1);box-shadow:0 0 12px var(--a1)}
+.title{position:fixed;z-index:40;left:50%;top:58px;transform:translateX(-50%);font:800 clamp(34px,5vw,66px)/1 var(--sans);letter-spacing:-.035em;pointer-events:none;text-shadow:0 3px 24px rgba(0,0,0,.55);white-space:nowrap}
+.back{position:fixed;z-index:40;left:26px;bottom:22px;display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer;background:none;border:0;color:var(--ink)}
+.prog{position:fixed;z-index:40;right:26px;bottom:22px;font:500 12px var(--mono);color:var(--mute)}.prog b{color:#fff}
 .hint{position:fixed;z-index:40;left:50%;bottom:22px;transform:translateX(-50%);font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);transition:opacity .4s}
 #lines{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
-/* 3D world */
 #track{position:relative;z-index:1}
-.world{position:fixed;inset:0;z-index:10;perspective:1900px;perspective-origin:50% 8%;overflow:hidden;pointer-events:none}
-.fade{position:fixed;left:0;right:0;top:0;height:34vh;z-index:11;background:linear-gradient(var(--bg) 18%,transparent);pointer-events:none}
-.ribbon{position:absolute;left:50%;top:20vh;width:min(1180px,94vw);margin-left:calc(min(1180px,94vw) / -2);transform-origin:50% 0;
-  padding:60px 52px 900px;background:linear-gradient(180deg,var(--blue) 0%,var(--blue2) 100%);
-  border-left:3px solid var(--edge);border-right:3px solid var(--edge);will-change:transform;pointer-events:auto}
-.ribbon:before{content:"";position:absolute;left:-3px;right:-3px;top:-5000px;height:5000px;background:var(--blue);border-left:3px solid var(--edge);border-right:3px solid var(--edge)}
-.panel{position:relative;margin:0 0 150px;padding:36px 42px 38px;background:rgba(255,255,255,.09);border:1px solid var(--line);border-top:6px solid var(--ac,var(--a1));
-  box-shadow:0 10px 0 -1px rgba(5,8,50,.42),0 10px 0 0 rgba(255,255,255,.18)}
+.world{position:fixed;inset:0;z-index:10;perspective:2600px;perspective-origin:50% 28%;overflow:hidden;pointer-events:none}
+.fade{position:fixed;left:0;right:0;top:0;height:22vh;z-index:11;background:linear-gradient(var(--bg) 8%,transparent);pointer-events:none}
+.panel{position:absolute;left:50%;top:0;width:min(920px,calc(100vw - 420px));padding:34px 40px 36px;pointer-events:auto;will-change:transform,opacity;
+  background:var(--slab);border:1px solid var(--line);border-top:6px solid var(--ac,var(--a1));
+  box-shadow:0 0 0 54px var(--blue),0 0 0 57px var(--edge),0 0 0 58px rgba(0,0,0,.25)}
+.panel.act{box-shadow:0 0 0 54px var(--blue),0 0 0 57px #fff,0 0 90px 40px color-mix(in srgb,var(--edge) 45%,transparent)}
 .panel:nth-child(6n+1){--ac:var(--a1)}.panel:nth-child(6n+2){--ac:var(--a2)}.panel:nth-child(6n+3){--ac:var(--a3)}.panel:nth-child(6n+4){--ac:var(--a4)}.panel:nth-child(6n+5){--ac:var(--a5)}.panel:nth-child(6n+6){--ac:var(--a6)}
-.panel:before{content:"";position:absolute;left:-14px;top:30px;width:11px;height:11px;border:2px solid var(--ac);background:var(--blue);border-radius:50%}
+.panel:before{content:"";position:absolute;left:-24px;top:26px;width:12px;height:12px;border:2px solid var(--ac);background:var(--blue);border-radius:50%}
 .k{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a1);display:flex;gap:10px;align-items:center;margin-bottom:12px}
 .k:before{content:"";width:9px;height:9px;background:var(--a1);transform:rotate(45deg)}
 h1{font:800 clamp(38px,6vw,84px)/.95 var(--sans);letter-spacing:-.035em}
@@ -83,35 +75,38 @@ ul.sq{list-style:none}ul.sq li{padding:6px 0 6px 20px;position:relative;font-siz
 .credit{font:500 11px var(--mono);color:var(--mute);margin-top:14px}
 
 .k{color:var(--ac)}.k:before{background:var(--ac)}
-body.reader .world{position:static;perspective:none;overflow:visible;pointer-events:auto}
-body.reader .ribbon{position:relative;left:auto;top:auto;margin:0 auto;transform:none!important;padding-bottom:80px;margin-top:90px}
+.lede{font-size:19px;max-width:52ch;margin-top:16px}
+.panel h1{font-size:clamp(60px,9vw,128px);margin:14px 0 10px;line-height:1.08}
+p{font-size:17px}.c p{font-size:15px}
+body.reader .world{position:static;perspective:none;overflow:visible;pointer-events:auto;padding:100px 0 60px 250px}
+body.reader .panel{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;margin:0 0 70px;width:min(1000px,calc(100vw - 300px));box-shadow:none}
 body.reader .fade,body.reader .title,body.reader #lines,body.reader .hint{display:none}
-@media (max-width:900px){.idx{display:none}.top span{display:none}.ribbon{padding:50px 20px 700px}.panel{padding:22px 18px}.g3,.g4,.g5,.g2{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tl div{border-right:0;border-bottom:1px solid var(--line)}.title{font-size:30px;top:56px}}
+body.reader #track{height:0!important}
+@media (max-width:900px){.idx{display:none}.top span{display:none}.panel{width:calc(100vw - 150px);padding:22px 18px}.g3,.g4,.g5,.g2{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr}.tl div{border-right:0;border-bottom:1px solid var(--line)}.title{font-size:30px;top:56px}body.reader .world{padding-left:14px}body.reader .panel{width:calc(100vw - 28px)}}
 </style>
 </head>
 <body>
 <svg id="bp" xmlns="http://www.w3.org/2000/svg"></svg>
 <header class="top">
-  <b>Hotel Kandivali</b><span>A 90-day plan · CII Kandivali Skill Centre</span><div class="sp"></div>
+  <b>CII Report</b><span>Kandivali Skill Centre · how to promote it</span><div class="sp"></div>
   <div class="sw" aria-label="Theme"><i data-t="blue" style="background:#0a24d8" title="Blue"></i><i data-t="pink" style="background:#c4167f" title="Pink"></i><i data-t="orange" style="background:#e8520c" title="Orange"></i><i data-t="green" style="background:#0b7a55" title="Green"></i></div>
-  <button class="pill on" id="expo">Expo mode</button>
 </header>
 <ul class="idx" id="idx"></ul>
 <div class="title" id="title">Start</div>
-<button class="back" id="back"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.4"><path d="M13 2l10 5v12l-10 5L3 19V7z"/><path d="M3 7l10 5 10-5M13 12v12"/></svg>Back</button>
+<button class="back" id="back"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="1.4"><path d="M13 2l10 5v12l-10 5L3 19V7z"/><path d="M3 7l10 5 10-5M13 12v12"/></svg>Back to top</button>
 <div class="hint" id="hint">Scroll to ride the ribbon</div>
 <div class="prog" id="prog"></div>
 <svg id="lines"></svg>
 <div id="track"></div>
 <div class="fade"></div>
-<div class="world" id="world"><div class="ribbon" id="ribbon">
+<div class="world" id="world">
 
 
 <!-- 0 -->
 <section class="panel" data-t="Start">
-  <div class="k">CII Skill Centre · Kandivali · Promotion plan</div>
-  <h1>Check in as a <mark>guest</mark>.<br>Check out as a <span class="hl2">student</span>.</h1>
-  <p style="margin-top:18px">Once a month the centre becomes a free three-hour <b>hotel</b>. Trainees serve, graduates supervise, a parent comes along, and the receipt at the end is the enrolment form.</p>
+  <div class="k">What we saw · how to promote it</div>
+  <h1><mark>CII</mark> Report</h1>
+  <p class="lede">What we saw at the CII Skill Centre in Kandivali, and a 90-day plan to fill it with students. The big idea: <b>check in as a guest, check out as a student.</b></p>
   <div class="g g4">
     <div class="c" style="--cc:var(--a1)"><div class="n">90</div><div class="nl">day plan</div></div>
     <div class="c" style="--cc:var(--a2)"><div class="n">5</div><div class="nl">live stations</div></div>
@@ -124,7 +119,7 @@ body.reader .fade,body.reader .title,body.reader #lines,body.reader .hint{displa
 <section class="panel" data-t="Decision">
   <div class="k">01 · Decision requested</div>
   <h2>Approve one <mark>Saturday</mark>.</h2>
-  <p>We ask the centre manager to approve a one-day pilot of Hotel Kandivali on a Saturday in <b>week 7</b> of the plan, with a pilot budget of about <b>₹53,500</b> (planning assumptions that need quotes).</p>
+  <p>We ask the centre manager to approve a one-day pilot visit day on a Saturday in <b>week 7</b> of the plan, with a pilot budget of about <b>₹53,500</b> (planning assumptions that need quotes).</p>
   <ul class="sq">
     <li>The decision is needed before week 1, because the week 3 gates need the centre's sign-offs.</li>
     <li>No print order until the gates under "Before launch" are cleared.</li>
@@ -183,7 +178,7 @@ body.reader .fade,body.reader .title,body.reader #lines,body.reader .hint{displa
 <!-- 5 -->
 <section class="panel" data-t="Big idea">
   <div class="k">05 · The big idea</div>
-  <div class="q">Hotel Kandivali.<br>Check in as a guest, check out as a student.</div>
+  <div class="q">A free monthly "hotel" at the centre.<br>Check in as a guest, check out as a student.</div>
   <div class="g g3">
     <div class="c" style="--cc:var(--a1)"><h4>Plastic key cards</h4><p>A unique QR code on each card books a visit for two. Handed out at the station and colleges.</p></div>
     <div class="c" style="--cc:var(--a2)"><h4>A parent comes along</h4><p>The second guest must be a parent or guardian, so the person who decides sees it first-hand.</p></div>
@@ -199,7 +194,7 @@ body.reader .fade,body.reader .title,body.reader #lines,body.reader .hint{displa
   <div class="k">06 · The ₹0 receipt</div>
   <h2>The bill is the <mark>enrolment form</mark>.</h2>
   <p>Every guest leaves with a receipt naming who served them and who supervised, with a QR code that opens the enrolment form. It is also the thing they are most likely to photograph.</p>
-<div class="rc"><b>      HOTEL KANDIVALI   Guest receipt</b>
+<div class="rc"><b>      CII KANDIVALI   Guest receipt</b>
   ------------------------------------------------
   Check-in and welcome drink        Hospitality
     served by [trainee], joined [month]
@@ -294,7 +289,7 @@ body.reader .fade,body.reader .title,body.reader #lines,body.reader .hint{displa
     <li>Written approval from partners to use their names, and from the funder on the "₹0" wording.</li>
     <li>Guardian consent for guests under 18, a named safeguarding lead, a privacy notice and legal review.</li>
     <li>The kitchen runs as a demonstration only, with no food served.</li>
-    <li>A trademark check on the name "Hotel Kandivali".</li>
+    <li>A trademark check on the campaign name before it is printed.</li>
     <li>Few families enrol after visits: follow up within 48 hours and publish fees plainly.</li>
   </ul>
   <h3>Sources</h3>
@@ -306,93 +301,109 @@ body.reader .fade,body.reader .title,body.reader #lines,body.reader .hint{displa
     <a href="https://knnindia.co.in/news/newsdetails/state/union-minister-piyush-goyal-inaugurates-state-of-the-art-skill-centre-in-kandivali-mumbai">KNN India · 8 Oct 2024</a>
     <a href="https://www.freepressjournal.in/mumbai/mumbai-news-bmcs-skill-development-centre-in-kandivali-enables-jobs-for-over-12000-youth-in-6-months">Free Press Journal · 12,000 youth, 4 Aug 2025</a>
   </div>
-  <p class="credit">An independent concept page, not an official CII site. The scroll style is inspired by Shopify Editions.</p>
+  <p class="credit">An independent report, not an official CII publication.</p>
 </section>
 
 
-</div></div>
+</div>
 
 <script>
 (()=>{
 const NS='http://www.w3.org/2000/svg';
 const root=document.documentElement,body=document.body;
-const ribbon=document.getElementById('ribbon'),cards=[...ribbon.querySelectorAll('.panel')],N=cards.length;
+const world=document.getElementById('world'),cards=[...world.querySelectorAll('.panel')],N=cards.length;
 const idx=document.getElementById('idx'),title=document.getElementById('title'),prog=document.getElementById('prog'),hint=document.getElementById('hint'),track=document.getElementById('track'),lines=document.getElementById('lines'),bp=document.getElementById('bp');
-let expo=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const expo=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!expo)body.classList.add('reader');
 cards.forEach((c,i)=>{const li=document.createElement('li');li.innerHTML=c.dataset.t+'<i></i>';li.onclick=()=>go(i);idx.appendChild(li)});
 const lis=[...idx.children];
 
 /* ---------- blueprint background ---------- */
 function svg(tag,a,parent,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;(parent||bp).appendChild(e);return e}
-function cuboid(g,x,y,w,h,d,col){ /* isometric wireframe box */
-  const dx=d*.8,dy=d*.45;const p=(a,b)=>a+','+b;
-  svg('path',{d:`M${p(x,y)}L${p(x+w,y)}L${p(x+w,y+h)}L${p(x,y+h)}Z M${p(x,y)}L${p(x+dx,y-dy)}L${p(x+w+dx,y-dy)}L${p(x+w,y)} M${p(x+w+dx,y-dy)}L${p(x+w+dx,y+h-dy)}L${p(x+w,y+h)}`,fill:'none',stroke:col||'#fff','stroke-width':1.1,opacity:.85},g)}
-function robot(g,x,y,s,flip){const k=flip?-1:1;
-  cuboid(g,x,y,70*s,90*s,50*s);cuboid(g,x+10*s,y-70*s,50*s,56*s,40*s);
-  cuboid(g,x+80*s*k,y+20*s,26*s,70*s,26*s);cuboid(g,x-30*s,y+90*s,30*s,60*s,26*s);cuboid(g,x+50*s,y+90*s,30*s,60*s,26*s);
-  svg('text',{x:x+6*s,y:y+40*s,fill:'#fff','font-size':14*s,'font-family':'ui-monospace,Consolas,monospace',opacity:.8},g,'CATALOG');
-  svg('text',{x:x+90*s,y:y-20*s,fill:'#c8f169','font-size':13*s,'font-family':'ui-monospace,Consolas,monospace'},g,'1.5 m');}
+function cuboid(g,x,y,w,h,d,col){const dx=d*.8,dy=d*.45,p=(a,b)=>a+','+b;
+  svg('path',{d:`M${p(x,y)}L${p(x+w,y)}L${p(x+w,y+h)}L${p(x,y+h)}Z M${p(x,y)}L${p(x+dx,y-dy)}L${p(x+w+dx,y-dy)}L${p(x+w,y)} M${p(x+w+dx,y-dy)}L${p(x+w+dx,y+h-dy)}L${p(x+w,y+h)}`,fill:'none',stroke:col||'#fff','stroke-width':1.1,opacity:.8},g)}
+function robot(g,x,y,s,k){cuboid(g,x,y,70*s,90*s,50*s);cuboid(g,x+10*s,y-70*s,50*s,56*s,40*s);cuboid(g,x+80*s*k,y+20*s,26*s,70*s,26*s);cuboid(g,x-30*s,y+90*s,30*s,60*s,26*s);cuboid(g,x+50*s,y+90*s,30*s,60*s,26*s);
+  svg('text',{x:x+6*s,y:y+40*s,fill:'#fff','font-size':14*s,'font-family':'ui-monospace,Consolas,monospace',opacity:.8},g,'CATALOG');svg('text',{x:x+90*s,y:y-20*s,fill:'#c8f169','font-size':13*s,'font-family':'ui-monospace,Consolas,monospace'},g,'1.5 m')}
 let bgG={};
 function buildBP(){
   bp.innerHTML='';const W=innerWidth,H=innerHeight;bp.setAttribute('viewBox','0 0 '+W+' '+H);
   const defs=svg('defs',{});const pat=svg('pattern',{id:'gr',width:60,height:60,patternUnits:'userSpaceOnUse'},defs);
   svg('path',{d:'M60 0H0V60',fill:'none',stroke:'#fff','stroke-opacity':.07},pat);
-  svg('rect',{width:W,height:H,fill:'var(--bg)'});
+  svg('rect',{width:W,height:H,fill:'#050816'});
   bgG.grid=svg('g',{});svg('rect',{x:0,y:-2000,width:W,height:H+4000,fill:'url(#gr)'},bgG.grid);
-  bgG.far=svg('g',{});for(let r=1;r<8;r++)svg('circle',{cx:W/2,cy:H*1.55,r:r*(H*.34),fill:'none',stroke:'#fff','stroke-opacity':.1,'stroke-width':1},bgG.far);
-  bgG.near=svg('g',{});
-  const mono="ui-monospace,Consolas,monospace";
-  [['1500',.08,.12],['2000',.93,.3],['2500',.1,.52],['3000',.94,.72],['3500',.07,.9]].forEach(([t,x,y],i)=>svg('text',{x:x*W,y:y*H,fill:'#fff','fill-opacity':.5,'font-size':16,'font-family':mono},bgG.near,t));
-  [['z(t)',.2,.24],['x(t)',.12,.8],['y(t)',.86,.5],['φ 2.42',.22,.64],['Δx',.7,.36]].forEach(([t,x,y])=>svg('text',{x:x*W,y:y*H,fill:'#c8f169','fill-opacity':.75,'font-size':15,'font-style':'italic','font-family':mono},bgG.near,t));
+  bgG.far=svg('g',{});for(let r=1;r<8;r++)svg('circle',{cx:W/2,cy:H*1.55,r:r*(H*.34),fill:'none',stroke:'#fff','stroke-opacity':.11},bgG.far);
+  bgG.near=svg('g',{});const mono='ui-monospace,Consolas,monospace';
+  [['1500',.07,.14],['2000',.94,.3],['2500',.08,.5],['3000',.95,.7],['3500',.06,.9]].forEach(([t,x,y])=>svg('text',{x:x*W,y:y*H,fill:'#fff','fill-opacity':.5,'font-size':16,'font-family':mono},bgG.near,t));
+  [['z(t)',.2,.24],['x(t)',.12,.8],['y(t)',.88,.5],['φ 2.42',.22,.64],['Δx',.7,.36]].forEach(([t,x,y])=>svg('text',{x:x*W,y:y*H,fill:'#c8f169','fill-opacity':.75,'font-size':15,'font-style':'italic','font-family':mono},bgG.near,t));
   svg('text',{x:.2*W,y:.6*H,fill:'#fff','fill-opacity':.55,'font-size':17,'font-style':'italic','font-family':mono},bgG.near,'y = x² − x·cos φ');
-  const L=svg('g',{transform:'translate('+(W*.14)+','+(H*.2)+')'},bgG.near);robot(L,60,70,1.1,false);
-  const R=svg('g',{transform:'translate('+(W*.78)+','+(H*.12)+')'},bgG.near);robot(R,60,70,1,true);
-  const L2=svg('g',{transform:'translate('+(W*.04)+','+(H*1.0)+')'},bgG.near);robot(L2,40,60,.9,false);
+  robot(svg('g',{transform:'translate('+(W*.1)+','+(H*.2)+')'},bgG.near),60,70,1.1,1);
+  robot(svg('g',{transform:'translate('+(W*.8)+','+(H*.12)+')'},bgG.near),60,70,1,-1);
+  robot(svg('g',{transform:'translate('+(W*.03)+','+(H*1.0)+')'},bgG.near),40,60,.9,1);
+  robot(svg('g',{transform:'translate('+(W*.86)+','+(H*1.1)+')'},bgG.near),40,60,.9,-1);
 }
-function setMode(){body.classList.toggle('reader',!expo);document.getElementById('expo').classList.toggle('on',expo);measure();scrollTo(0,0)}
-document.getElementById('expo').onclick=()=>{expo=!expo;setMode()};
 document.querySelectorAll('.sw i').forEach(i=>i.onclick=()=>{root.dataset.theme=i.dataset.t});
 document.getElementById('back').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-/* ---------- geometry ---------- */
-let ymax=1,docMax=1;const ROT=45,FOCUS=70;
+/* ---------- the curve: ribbon tangent angle phi(s) bends from wall-like (far) to floor-like (near) ---------- */
+const D2R=Math.PI/180,DS=12,SMAX=14000,NS_=Math.round(SMAX*2/DS)+1;
+const PHI0=26*D2R,KAP=0.00034,PMIN=3*D2R,PMAX=64*D2R;
+const tY=new Float32Array(NS_),tZ=new Float32Array(NS_),tP=new Float32Array(NS_);
+(function(){const c=Math.round(SMAX/DS);const phi=s=>Math.max(PMIN,Math.min(PMAX,PHI0+KAP*s));
+  tY[c]=0;tZ[c]=0;tP[c]=phi(0);
+  for(let i=c+1;i<NS_;i++){const s=(i-c)*DS,p=phi(s-DS/2);tY[i]=tY[i-1]+Math.cos(p)*DS;tZ[i]=tZ[i-1]+Math.sin(p)*DS;tP[i]=phi(s)}
+  for(let i=c-1;i>=0;i--){const s=(i-c)*DS,p=phi(s+DS/2);tY[i]=tY[i+1]-Math.cos(p)*DS;tZ[i]=tZ[i+1]-Math.sin(p)*DS;tP[i]=phi(s)}})();
+function samp(s){const f=(Math.max(-SMAX,Math.min(SMAX,s))+SMAX)/DS,i=Math.min(NS_-2,Math.floor(f)),u=f-i;
+  return{y:tY[i]*(1-u)+tY[i+1]*u,z:tZ[i]*(1-u)+tZ[i+1]*u,p:tP[i]*(1-u)+tP[i+1]*u}}
+
+/* ---------- layout ---------- */
+const GAP=114;let pos=[],mid=[],hh=[],ww=0,ymax=1,docMax=1;
 function measure(){
   if(!expo){track.style.height='0';return}
-  ymax=cards[N-1].offsetTop-40;track.style.height=(ymax*.9+innerHeight)+'px';docMax=Math.max(1,document.documentElement.scrollHeight-innerHeight)}
-function go(i){if(!expo){cards[i].scrollIntoView({behavior:'smooth'});return}
-  const y=Math.max(0,cards[i].offsetTop-40);scrollTo({top:y/ymax*docMax,behavior:'smooth'})}
+  cards.forEach(c=>c.style.display='block');ww=cards[0].offsetWidth;let t=0;pos=[];mid=[];hh=[];
+  cards.forEach(c=>{const h=c.offsetHeight;hh.push(h);pos.push(t);mid.push(t+h/2);t+=h+GAP});
+  ymax=mid[N-1]-mid[0];track.style.height=(ymax*.95+innerHeight)+'px';docMax=Math.max(1,document.documentElement.scrollHeight-innerHeight)}
+function go(i){if(!expo){cards[i].scrollIntoView({behavior:'smooth'});return}scrollTo({top:(mid[i]-mid[0])/ymax*docMax,behavior:'smooth'})}
 addEventListener('resize',()=>{buildBP();measure()});
+let cur=0;
 addEventListener('keydown',e=>{if(!expo)return;if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();go(Math.min(N-1,cur+1))}if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();go(Math.max(0,cur-1))}});
 
 /* ---------- loop ---------- */
-let y=0,cur=0,mx=0,smx=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
+let y=0,mx=0,smx=0,first=true;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
 function frame(){
   if(expo){
-    const t=scrollY/docMax*ymax;y+=(t-y)*.09;smx+=(mx-smx)*.05;
-    ribbon.style.transform='rotateX('+ROT+'deg) rotateZ('+(smx*2.2).toFixed(2)+'deg) translateY('+(40-y).toFixed(1)+'px)';
+    const t=scrollY/docMax*ymax;if(first){y=t;first=false}y+=(t-y)*.085;smx+=(mx-smx)*.05;
+    const FY=innerHeight*.54,ZK=1,Lx=2300,AX=Math.min(150,innerWidth*.1);
+    let best=1e9,bi=0;
+    cards.forEach((el,i)=>{
+      const s=mid[i]-mid[0]-y,a=Math.abs(s);
+      if(a>3600){el.style.display='none';return}el.style.display='block';
+      const q=samp(s),X=AX*Math.sin(s/Lx)+smx*30,yaw=-Math.atan(AX/Lx*Math.cos(s/Lx))/D2R*1.5;
+      const z=Math.min(q.z*ZK,1500);
+      el.style.transform='translate3d('+(X-ww/2).toFixed(1)+'px,'+(FY+q.y-hh[i]/2).toFixed(1)+'px,'+z.toFixed(1)+'px) rotateY('+yaw.toFixed(2)+'deg) rotateX('+(q.p/D2R).toFixed(2)+'deg)';
+      el.style.opacity=(s<0?Math.max(0,Math.min(1,1-(a-1300)/2100)):Math.max(0,Math.min(1,1-(a-2200)/1400))).toFixed(3);
+      if(a<best){best=a;bi=i}
+    });
+    cur=bi;cards.forEach((el,i)=>el.classList.toggle('act',i===bi));
     bgG.near&&bgG.near.setAttribute('transform','translate(0,'+(-y*.16).toFixed(1)+')');
-    bgG.far&&bgG.far.setAttribute('transform','translate('+(smx*-24).toFixed(1)+','+(-y*.05).toFixed(1)+')');
+    bgG.far&&bgG.far.setAttribute('transform','translate('+(smx*-26).toFixed(1)+','+(-y*.05).toFixed(1)+')');
     bgG.grid&&bgG.grid.setAttribute('transform','translate(0,'+(-(y*.1)%60).toFixed(1)+')');
-    let c=0;cards.forEach((el,i)=>{if(el.offsetTop-110<=y)c=i});cur=c;
-  }else{
-    let c=0;cards.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.4)c=i});cur=c}
+  }else{let c=0;cards.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.4)c=i});cur=c}
   lis.forEach((l,i)=>l.classList.toggle('on',i===cur));
   if(title.textContent!==cards[cur].dataset.t)title.textContent=cards[cur].dataset.t;
   prog.innerHTML='<b>'+String(cur+1).padStart(2,'0')+'</b> / '+String(N).padStart(2,'0');
-  hint.style.opacity=(y<80&&expo)?1:0;
-  /* leader lines from the active index dot to the cards on the ribbon */
+  hint.style.opacity=(scrollY<80&&expo)?1:0;
   lines.innerHTML='';
   if(expo){
     const dot=lis[cur].querySelector('i').getBoundingClientRect(),x0=dot.left+dot.width/2,y0=dot.top+dot.height/2;
-    const near=[cur,cur+1].filter(i=>i<N);
-    near.forEach((i,k)=>{const r=cards[i].getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-      const x1=r.left+14,y1=Math.max(90,Math.min(innerHeight-30,r.top+34));
-      const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+x0+','+y0+' C'+(x0+220)+','+y0+' '+(x1-180)+','+y1+' '+x1+','+y1);
-      p.setAttribute('fill','none');p.setAttribute('stroke','#fff');p.setAttribute('stroke-opacity',k?0.28:0.8);p.setAttribute('stroke-width',1.1);lines.appendChild(p);
+    [cur,cur+1].filter(i=>i<N).forEach((i,k)=>{const r=cards[i].getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      const x1=r.left-24+12,y1=Math.max(100,Math.min(innerHeight-30,r.top+34));
+      const p=document.createElementNS(NS,'path');p.setAttribute('d','M'+x0+','+y0+' C'+(x0+200)+','+y0+' '+(x1-160)+','+y1+' '+x1+','+y1);
+      p.setAttribute('fill','none');p.setAttribute('stroke','#fff');p.setAttribute('stroke-opacity',k?0.25:0.85);p.setAttribute('stroke-width',1.2);lines.appendChild(p);
       const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x1);c.setAttribute('cy',y1);c.setAttribute('r',4);c.setAttribute('fill','#fff');lines.appendChild(c)});
   }
   requestAnimationFrame(frame)}
-buildBP();setMode();frame();
+buildBP();measure();frame();
+addEventListener('load',measure);
 })();
 </script>
 </body>
